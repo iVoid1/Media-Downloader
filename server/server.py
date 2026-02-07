@@ -1,8 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 import yt_dlp
 from rich import print
 import os
+import signal
+import time
 
 app = FastAPI()
 
@@ -88,11 +90,18 @@ async def download_audio(request: AudioRequest):
     }
     return execute_extract(request, opts)
 
+@app.post("/shutdown")
+async def shutdown(background_tasks: BackgroundTasks):
+    background_tasks.add_task(self_shutdown)
+    return {"message": "Server will shut down in 2 seconds..."}
+
+def self_shutdown():
+    time.sleep(2)
+    print("[bold red]Shutting down server...[/]")
+    os.kill(os.getpid(), signal.SIGTERM)
+
 def execute_extract(request: DownloadRequest, opts):
     try:
-        print("Starting download with options:")
-        print(opts)
-        print(opts['outtmpl'])
         if not os.path.exists(request.path):
             os.makedirs(request.path)
             

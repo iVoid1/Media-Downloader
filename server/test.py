@@ -3,7 +3,7 @@ import json
 from rich import print
 
 BASE_URL = "http://127.0.0.1:8000"
-VIDEO_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+VIDEO_URL = "https://www.instagram.com/reel/DUFJ5ROgq-e/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
 
 def test_downloader():
 
@@ -12,7 +12,7 @@ def test_downloader():
     info = resp.json()
     print(info)
     
-    target_video_id = "401" 
+    target_video_id = info["video_only"][0]["id"] if info["video_only"] else info["combined"][0]["id"] if info["combined"] else None
     
 
     print("\n[bold green]2. Testing Video + Audio (1080p AV1)...[/]")
@@ -20,7 +20,7 @@ def test_downloader():
         "url": VIDEO_URL,
         "format_id": target_video_id,
         "ext": "mp4",
-        "title": "Video_Full_HD",
+        "title": "Video_Audio",
         "audio": True
     }
     resp = requests.post(f"{BASE_URL}/video", json=video_with_audio)
@@ -50,6 +50,8 @@ def test_downloader():
     resp = requests.post(f"{BASE_URL}/audio", json=audio_only)
     print(f"Result: {resp.json()}")
 
+    request = requests.post(f"{BASE_URL}/shutdown", json={})
+    print(request.json())
 if __name__ == "__main__":
     try:
         test_downloader()
