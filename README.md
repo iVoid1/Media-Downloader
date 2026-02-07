@@ -31,7 +31,7 @@ A simple FastAPI server to download media form various platforms using `yt-dlp`.
 
 `POST /audio`
 
-- **Payload**
+- **Payload:**
 
 ```json
 {
@@ -42,8 +42,12 @@ A simple FastAPI server to download media form various platforms using `yt-dlp`.
 }
 ```
 
+### 4. Shutdown the server
+
+`POST /shutdown`
+
 ## 🛠 Installation
 
 1. `pip install fastapi uvicorn yt-dlp`
 2. Install **FFmpeg**.
-3. Run: `python app.py`
+3. Run: `python server.py`
